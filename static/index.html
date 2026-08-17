@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-Source Stock Aggregator</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">₹</span>
+    <div>
+      <h1>Multi-Source LTP Aggregator</h1>
+      <p class="sub">10 symbols · 4 independent feeds · live</p>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><span class="k" id="tickCount">0</span><span class="v">updates</span></div>
+    <div class="stat"><span class="k" id="rate">0.0</span><span class="v">upd/sec</span></div>
+    <div class="stat"><span class="k" id="clients">1</span><span class="v">clients</span></div>
+    <div class="status" id="status"><span class="dot" id="dot"></span><span id="statusText">connecting…</span></div>
+  </div>
+</header>
+
+<div class="sourcebar" id="sourcebar"></div>
+
+<main class="wrap">
+  <div class="tablescroll">
+    <table class="grid" id="grid">
+      <thead id="thead"></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+  <p class="note">
+    Each cell shows the last traded price from that source and the time it last
+    <em>changed</em>. A repeated quote at the same price is not an update, so the
+    timestamp holds — the "age" counts from the real move, not from the last poll.
+  </p>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
